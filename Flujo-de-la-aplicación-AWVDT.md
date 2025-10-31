@@ -130,6 +130,7 @@ Hacker → Va a perfil → En lugar de "factura01.pdf" escribe "../secreto.txt"
 
 ## 📂 Analogía Visual con Carpetas
 ```
+<pre style="white-space: pre; overflow-x: auto; font-family: monospace;">
 📁 Mi Computadora
   ├── 📁 invoices/           ← Carpeta permitida
   │   ├── factura01.pdf      ✅ OK
@@ -139,3 +140,4 @@ Hacker → Va a perfil → En lugar de "factura01.pdf" escribe "../secreto.txt"
   ├── secreto.txt            💀 NO debería ser accesible
   ├── app.py                 💀 NO debería ser accesible
   └── requirements.txt       💀 NO debería ser accesible
+</pre>
