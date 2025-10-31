@@ -1,9 +1,8 @@
-## 🎬 Escena 1: usuario ingresa al ecommerce
-👤 Usuario abre el navegador → escribe: localhost:5000
-```
+# 🎬 Escena 1: usuario ingresa al ecommerce
+👤 Usuario abre el navegador → escribe: `localhost:5000`
 
 **Lo que pasa por dentro:**
-1. El navegador pide la página al servidor Flask (app.py)
+1. El navegador pide la página al servidor Flask (`app.py`)
 2. Flask dice: "Ah, quieres la página principal? Toma, aquí está `index.html`"
 3. El navegador muestra la página bonita con productos
 
@@ -21,7 +20,7 @@
 
 **Lo que pasa por dentro:**
 1. El HTML dice: "Oye JavaScript, cárgame los productos"
-2. JavaScript pregunta a Flask: "Dame los productos" (hace fetch a `/api/products`)
+2. JavaScript pregunta a Flask: "Dame los productos" (hace `fetch` a `/api/products`)
 3. Flask responde: "Aquí tienes una lista de 6 productos" (en formato JSON, como una lista de Excel)
 4. JavaScript toma esa lista y **la convierte en cajitas bonitas** (cards) en la página
 
@@ -54,12 +53,11 @@ Flask muestra la página `profile.html` que tiene una lista de facturas.
 ```
 
 **Lo que pasa por dentro:**
-1. JavaScript lee lo que escribiste: "factura01.pdf"
-2. Le dice a Flask: "Dame el archivo factura01.pdf" → `/download-invoice?file=factura01.pdf`
+1. JavaScript lee lo que escribiste: `factura01.pdf`
+2. Le dice a Flask: "Dame el archivo `factura01.pdf`" → `GET /download-invoice?file=factura01.pdf`
 3. Flask va a la carpeta `invoices/` y busca ese archivo
 4. Flask dice: "Aquí está, toma tu PDF"
 5. El navegador descarga el archivo
-
 
 ---
 
@@ -74,12 +72,12 @@ Flask muestra la página `profile.html` que tiene una lista de facturas.
 ```
 
 **Lo que pasa por dentro (VULNERABLE):**
-1. JavaScript lee: "../secreto.txt"
-2. Le dice a Flask: "Dame el archivo ../secreto.txt"
+1. JavaScript lee: `../secreto.txt`
+2. Le dice a Flask: "Dame el archivo `../secreto.txt`"
 3. Flask **NO REVISA** si está permitido
 4. Flask busca: `invoices/../secreto.txt`
-   - Esto significa: "Ve a invoices/, luego RETROCEDE un directorio (../) y busca secreto.txt"
-   - Resultado: `./secreto.txt` ← ¡Ya NO está en invoices!
+   - Esto significa: "Ve a `invoices/`, luego RETROCEDE un directorio (`../`) y busca `secreto.txt`"
+   - Resultado: `./secreto.txt` ← ¡Ya NO está en `invoices`!
 5. Flask dice: "Aquí está" y entrega el archivo secreto
 6. 💀 El hacker obtiene información confidencial
 
@@ -95,9 +93,9 @@ Flask muestra la página `profile.html` que tiene una lista de facturas.
 ```
 
 **Lo que pasa por dentro (SEGURO):**
-1. JavaScript lee: "../secreto.txt"
-2. Le dice a Flask seguro: "Dame el archivo ../secreto.txt"
-3. Flask seguro **SÍ REVISA**: 
+1. JavaScript lee: `../secreto.txt`
+2. Le dice a Flask seguro: "Dame el archivo `../secreto.txt`"
+3. Flask seguro **SÍ REVISA**:
    - "Espera... ¿este archivo está dentro de `invoices/`?"
    - "No, está fuera. ¡BLOQUEADO!"
 4. Flask responde: "403 Forbidden - No puedes acceder a eso"
@@ -129,7 +127,7 @@ Hacker → Va a perfil → En lugar de "factura01.pdf" escribe "../secreto.txt"
 ---
 
 ## 📂 Analogía Visual con Carpetas
-```
+
 <pre style="white-space: pre; overflow-x: auto; font-family: monospace;">
 📁 Mi Computadora
   ├── 📁 invoices/           ← Carpeta permitida
